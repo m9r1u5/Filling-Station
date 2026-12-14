@@ -1,0 +1,12 @@
+{
+  "appId": "com.m9r1u5.fillingstation",
+  "appName": "Filling Station",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

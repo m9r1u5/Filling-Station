@@ -1,0 +1,19 @@
+{
+  "name": "filling-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Filling Station - 20 L pail and 210 L drum filling on the ZM510 scale (read only)",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/share": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

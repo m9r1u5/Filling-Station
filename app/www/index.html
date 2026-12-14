@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1f24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Filling Station">
+<title>Filling Station</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img class="logo" src="icons/icon-192.png" alt=""> <span id="title">Filling Station</span></div>
+  <div class="conn" id="conn"><span class="dot"></span><span id="connText">Connecting…</span></div>
+  <button class="iconbtn" id="btnSettings" title="Settings">⚙</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="station" class="on">Station</button>
+  <button data-tab="fills">Fills</button>
+  <button data-tab="fault">Fault finding</button>
+</nav>
+
+<!-- ============ STATION ============ -->
+<main id="tab-station" class="wide">
+  <div class="cols">
+    <div class="col-left">
+      <section class="card pick">
+        <div class="choose" id="choose">
+          <button data-c="20" class="cbtn">
+            <svg viewBox="0 0 40 44" class="cico"><rect x="7" y="4" width="26" height="5" rx="1.5" fill="#222"/><rect x="11" y="2" width="5" height="3" rx="1" fill="#e53935"/><path d="M7 9h26l-2 31H9z" fill="#3d7ed8"/><rect x="7" y="9" width="26" height="5" fill="#eef2f5"/><rect x="11" y="20" width="18" height="9" rx="1" fill="#1f4f99"/></svg>
+            <span><b>20 L</b> pail<small id="t20">–</small></span>
+          </button>
+          <button data-c="210" class="cbtn">
+            <svg viewBox="0 0 40 44" class="cico"><rect x="7" y="3" width="26" height="38" rx="3" fill="#2f6fd0"/><rect x="6" y="2" width="28" height="3" rx="1.5" fill="#25589f"/><rect x="6" y="15" width="28" height="2" fill="#25589f"/><rect x="6" y="28" width="28" height="2" fill="#25589f"/><rect x="6" y="39" width="28" height="3" rx="1.5" fill="#25589f"/><circle cx="25" cy="7" r="2.3" fill="#eef2f5"/></svg>
+            <span><b>210 L</b> drum<small id="t210">–</small></span>
+          </button>
+        </div>
+        <div class="grid2 job">
+          <label>Product <input id="jProduct" maxlength="40" list="prodList" placeholder="e.g. 15W40" autocomplete="off"></label>
+          <label>Batch / order <input id="jBatch" maxlength="40" placeholder="optional" autocomplete="off"></label>
+        </div>
+        <datalist id="prodList"></datalist>
+        <p class="small" id="jMsg"></p>
+      </section>
+
+      <section class="card scene">
+        <svg id="station" viewBox="0 0 440 400" role="img" aria-label="Filling station">
+          <defs>
+            <linearGradient id="ss" x1="0" x2="1"><stop offset="0" stop-color="#8b949c"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#7d868e"/></linearGradient>
+            <linearGradient id="alu" x1="0" x2="1"><stop offset="0" stop-color="#b9c0c6"/><stop offset=".5" stop-color="#f4f6f7"/><stop offset="1" stop-color="#a9b0b6"/></linearGradient>
+            <linearGradient id="roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dcdf"/><stop offset=".5" stop-color="#8f969c"/><stop offset="1" stop-color="#5a6167"/></linearGradient>
+            <linearGradient id="drumG" x1="0" x2="1"><stop offset="0" stop-color="#1f4f9e"/><stop offset=".35" stop-color="#3f86e6"/><stop offset=".6" stop-color="#2f6fd0"/><stop offset="1" stop-color="#1b4488"/></linearGradient>
+            <linearGradient id="pailG" x1="0" x2="1"><stop offset="0" stop-color="#2a63b8"/><stop offset=".35" stop-color="#6aa4ee"/><stop offset=".6" stop-color="#4a8ae0"/><stop offset="1" stop-color="#2557a6"/></linearGradient>
+            <linearGradient id="oilG" x1="0" x2="1"><stop offset="0" stop-color="#b9770c"/><stop offset=".45" stop-color="#f6b73c"/><stop offset="1" stop-color="#b9770c"/></linearGradient>
+            <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset="1" stop-color="#e56a0a"/></linearGradient>
+            <pattern id="plate" width="18" height="12" patternUnits="userSpaceOnUse"><rect width="18" height="12" fill="#2b3035"/><path d="M3 9 L7 3 M12 3 L16 9" stroke="#454c53" stroke-width="2" stroke-linecap="round"/></pattern>
+            <pattern id="wall" width="14" height="400" patternUnits="userSpaceOnUse"><rect width="14" height="400" fill="#1d2328"/><rect width="5" height="400" fill="#232a30"/></pattern>
+            <clipPath id="clipDrum"><rect x="146" y="114" width="118" height="173" rx="6"/></clipPath>
+            <clipPath id="clipPail"><path d="M194 214 H262 L258 287 H198 Z"/></clipPath>
+          </defs>
+
+          <!-- building -->
+          <rect width="440" height="352" fill="url(#wall)"/>
+          <g opacity=".75">
+            <rect x="14" y="0" width="9" height="300" fill="#c62828" opacity=".55"/><rect x="25" y="0" width="9" height="296" fill="#e53935" opacity=".5"/>
+            <rect x="36" y="0" width="9" height="302" fill="#c62828" opacity=".55"/><rect x="47" y="0" width="9" height="298" fill="#e53935" opacity=".45"/>
+          </g>
+          <rect y="352" width="440" height="48" fill="url(#plate)"/>
+
+          <!-- pillar, cylinder, bracket -->
+          <rect x="74" y="340" width="34" height="12" fill="#3a4047"/>
+          <rect x="78" y="24" width="22" height="318" fill="url(#ss)" stroke="#6a737b" stroke-width="1"/>
+          <rect x="80" y="18" width="18" height="7" fill="#c9cfd4"/>
+          <rect x="100" y="182" width="206" height="7" fill="url(#ss)" stroke="#6a737b" stroke-width=".6"/>
+          <rect x="102" y="62" width="17" height="170" rx="2" fill="url(#alu)" stroke="#8c949a" stroke-width=".8"/>
+          <rect x="101" y="58" width="19" height="9" rx="2" fill="#2f86d6"/>
+          <rect x="101" y="228" width="19" height="9" rx="2" fill="#2f86d6"/>
+          <path d="M110 66 C 140 70, 132 110, 104 120" fill="none" stroke="#2aa4c8" stroke-width="1.6" opacity=".85"/>
+
+          <!-- ZM510 + orange control box on the right -->
+          <rect x="333" y="160" width="10" height="20" fill="#9aa2a9"/>
+          <rect x="296" y="174" width="86" height="64" rx="3" fill="url(#orange)" stroke="#b9530a"/>
+          <rect x="350" y="181" width="25" height="12" fill="#f4f4f4" rx="1"/>
+          <rect x="331" y="181" width="10" height="7" rx="1" fill="#222"/>
+          <circle id="bRed" cx="318" cy="216" r="8" fill="#c62828" stroke="#7d1010" stroke-width="2"/>
+          <circle id="bGreen" cx="352" cy="216" r="8" fill="#1e9e4f" stroke="#0e5c2c" stroke-width="2"/>
+          <rect x="294" y="98" width="92" height="66" rx="7" fill="url(#ss)" stroke="#6a737b"/>
+          <rect x="300" y="103" width="80" height="56" rx="4" fill="#1a1d21"/>
+          <rect x="305" y="107" width="70" height="20" rx="2" fill="#05080a"/>
+          <text id="zmMini" x="371" y="122" text-anchor="end" font-family="Consolas,monospace" font-size="13" font-weight="700" fill="#cfe8ff">0.00</text>
+          <text x="308" y="114" font-size="5" fill="#7fa3c4" id="zmMiniU">kg G</text>
+          <g fill="#244a2d"><rect x="306" y="130" width="11" height="5" rx="1"/><rect x="320" y="130" width="11" height="5" rx="1"/><rect x="334" y="130" width="11" height="5" rx="1"/><rect x="348" y="130" width="11" height="5" rx="1"/><rect x="362" y="130" width="11" height="5" rx="1"/></g>
+          <g fill="#555d65"><rect x="306" y="139" width="67" height="4" rx="1"/><rect x="306" y="145" width="67" height="4" rx="1"/><rect x="306" y="151" width="67" height="4" rx="1"/></g>
+          <text x="340" y="252" text-anchor="middle" font-size="9" fill="#9aa5b1" font-weight="600">ZM510</text>
+
+          <!-- conveyor: left, scale section, right -->
+          <g id="conveyor">
+            <rect x="0" y="300" width="132" height="14" fill="#1f4f9e"/>
+            <rect x="324" y="300" width="116" height="14" fill="#1f4f9e"/>
+            <rect x="8" y="314" width="9" height="38" fill="#1f4f9e"/><rect x="112" y="314" width="9" height="38" fill="#1f4f9e"/>
+            <rect x="332" y="314" width="9" height="38" fill="#1f4f9e"/><rect x="420" y="314" width="9" height="38" fill="#1f4f9e"/>
+            <rect x="136" y="314" width="184" height="16" fill="#2b2f33" stroke="#444b52"/>
+            <rect x="162" y="330" width="132" height="12" fill="#9aa1a7"/>
+            <rect x="170" y="342" width="6" height="10" fill="#7c848b"/><rect x="280" y="342" width="6" height="10" fill="#7c848b"/>
+            <rect x="140" y="300" width="176" height="14" fill="#2558b0"/>
+            <g id="rollers"></g>
+            <text x="228" y="325" text-anchor="middle" font-size="8" fill="#9aa5b1" letter-spacing="2">SCALE</text>
+          </g>
+
+          <!-- 210 L drum -->
+          <g id="ctDrum" class="ct">
+            <rect x="145" y="113" width="120" height="175" rx="6" fill="url(#drumG)"/>
+            <g clip-path="url(#clipDrum)">
+              <rect id="oilDrum" x="140" y="288" width="130" height="0" fill="url(#oilG)" opacity=".62"/>
+              <line id="surfDrum" x1="140" x2="270" y1="288" y2="288" stroke="#ffd27a" stroke-width="2"/>
+            </g>
+            <rect x="143" y="111" width="124" height="7" rx="3.5" fill="#25589f"/>
+            <rect x="143" y="168" width="124" height="5" rx="2.5" fill="#25589f"/>
+            <rect x="143" y="226" width="124" height="5" rx="2.5" fill="#25589f"/>
+            <rect x="143" y="282" width="124" height="7" rx="3.5" fill="#25589f"/>
+            <text x="205" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#eef2f5" letter-spacing="1">210 L</text>
+            <rect x="166" y="106" width="16" height="7" rx="2" fill="#d9dee2"/>
+            <rect x="218" y="104" width="20" height="9" rx="2" fill="#eef2f5"/>
+          </g>
+
+          <!-- 20 L pail -->
+          <g id="ctPail" class="ct">
+            <path d="M194 213 H262 L258 288 H198 Z" fill="url(#pailG)"/>
+            <g clip-path="url(#clipPail)">
+              <rect id="oilPail" x="190" y="288" width="76" height="0" fill="url(#oilG)" opacity=".62"/>
+              <line id="surfPail" x1="190" x2="266" y1="288" y2="288" stroke="#ffd27a" stroke-width="2"/>
+            </g>
+            <rect x="192" y="210" width="72" height="11" rx="2" fill="#eef2f5"/>
+            <rect x="190" y="203" width="76" height="8" rx="3" fill="#1d1f22"/>
+            <rect x="221" y="198" width="14" height="6" rx="2" fill="#e53935"/>
+            <rect x="205" y="240" width="46" height="22" rx="2" fill="#1f4f99" opacity=".9"/>
+            <text x="228" y="255" text-anchor="middle" font-size="9" font-weight="800" fill="#eef2f5">20 L</text>
+          </g>
+
+          <!-- oil running from the lance -->
+          <line id="stream" x1="228" x2="228" y1="0" y2="0" stroke="#f6b73c" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5" opacity="0"/>
+
+          <!-- lance on its carriage (moves up and down) -->
+          <g id="lance">
+            <path d="M228 2 C 228 -60, 140 -70, 150 -200" fill="none" stroke="#1b1d1f" stroke-width="11" stroke-linecap="round"/>
+            <path d="M228 2 C 228 -60, 140 -70, 150 -200" fill="none" stroke="#3a3e42" stroke-width="2" stroke-dasharray="3 6"/>
+            <rect x="99" y="-6" width="26" height="24" rx="2" fill="url(#ss)" stroke="#6a737b"/>
+            <rect x="120" y="2" width="114" height="7" fill="url(#ss)" stroke="#6a737b" stroke-width=".6"/>
+            <rect x="222" y="-6" width="12" height="80" rx="2" fill="url(#ss)" stroke="#6a737b" stroke-width=".8"/>
+            <rect x="219" y="-8" width="18" height="8" rx="2" fill="#c9cfd4"/>
+            <path d="M224 74 h8 l-2 8 h-4 z" fill="#f2f2f2" stroke="#999"/>
+          </g>
+          <text id="scnMsg" x="228" y="70" text-anchor="middle" font-size="12" fill="#c7cfd6" opacity="0"></text>
+        </svg>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="zm">
+        <div class="zm-screen">
+          <div class="zm-row">
+            <div class="zm-w" id="zmW">0.00</div>
+            <div class="zm-ann">
+              <b id="zmU">kg</b>
+              <span id="zmMode">Gross</span>
+              <span id="zmZero">→0←</span>
+              <span id="zmMot">≈ motion</span>
+            </div>
+          </div>
+          <div class="zm-info"><span id="zmInfo">–</span><span id="zmNet"></span></div>
+        </div>
+      </section>
+
+      <button class="setup" id="setupBanner" hidden></button>
+
+      <section class="fstate" id="fState">
+        <div class="ft" id="fTitle">Connecting…</div>
+        <div class="fs" id="fSub"></div>
+        <div class="bar" id="fBar"><div class="tolz" id="fTol"></div><div class="fill" id="fFill"></div><div class="tgt" id="fTgt"></div></div>
+      </section>
+
+      <section class="card">
+        <h3>Today <span class="small" id="todayDate"></span></h3>
+        <div class="tiles" id="todayTiles"></div>
+      </section>
+
+      <section class="card">
+        <h3>Last fills <button class="link" data-goto="fills">All ›</button></h3>
+        <div id="recent"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FILLS ============ -->
+<main id="tab-fills" hidden>
+  <section class="card">
+    <div class="quick" id="fQuick">
+      <button data-q="today" class="on">Today</button>
+      <button data-q="yesterday">Yesterday</button>
+      <button data-q="week">This week</button>
+      <button data-q="month">This month</button>
+    </div>
+    <div class="grid2">
+      <label>From <input type="date" id="fFrom"></label>
+      <label>To <input type="date" id="fTo"></label>
+    </div>
+    <div class="grid2">
+      <label>Container
+        <select id="fCont"><option value="all">All</option><option value="20">20 L pails</option><option value="210">210 L drums</option></select>
+      </label>
+      <label>Product <select id="fProd"><option value="">All products</option></select></label>
+    </div>
+  </section>
+
+  <section class="card" id="fSumCard">
+    <div class="tiles" id="fSum"></div>
+    <div class="tablewrap" id="fProdWrap"><table class="tbl" id="fProdTbl"></table></div>
+  </section>
+  <section class="card" id="fDaysCard" hidden>
+    <h3>Day by day</h3>
+    <div class="tablewrap"><table class="tbl" id="fDays"></table></div>
+  </section>
+
+  <div class="btnrow wrap">
+    <button class="btn" id="fCsv">Export to Excel (CSV)</button>
+    <button class="btn" id="fPdf">Print / PDF</button>
+    <button class="btn" id="fShare">Share as message</button>
+  </div>
+  <p class="small center" id="fMsg"></p>
+  <div id="fList"></div>
+  <p class="small center">Tap a fill to add a note. Crossed-out fills are not counted.</p>
+</main>
+
+<!-- ============ FAULT FINDING ============ -->
+<main id="tab-fault" hidden>
+  <section class="card">
+    <h3>Check, step by step <span class="small" id="ffAge"></span></h3>
+    <div id="ffChain"></div>
+  </section>
+
+  <section class="card">
+    <h3>Live from the ZM510</h3>
+    <div class="dgrid" id="ffNums"></div>
+  </section>
+
+  <section class="card">
+    <h3>Filling checks <span class="small">today</span></h3>
+    <div id="ffFill"></div>
+  </section>
+
+  <section class="card">
+    <h3>Data from the indicator <span><button class="link" id="ffPause">Pause</button></span></h3>
+    <p class="small">Exactly what the ZM510 sends, newest at the bottom. <span class="k-weight">weight</span> <span class="k-ticket">PRINT ticket</span> <span class="k-other">not understood</span> <span class="k-sent">sent</span></p>
+    <pre class="raw" id="ffRaw"></pre>
+  </section>
+
+  <section class="card guide">
+    <h3>ZM510 quick guide</h3>
+    <details>
+      <summary>Find the indicator's IP address</summary>
+      <ol>
+        <li>Press and hold <b>SETUP</b> until <i>Enter Password</i> shows.</li>
+        <li>Press <b>Num Lock</b>, key in <b>111</b> and press <b>ENTER</b>.</li>
+        <li>Use the left / right keys (<b>PRINT</b> / <b>UNITS</b>) to pick <b>About</b>, press <b>ENTER</b>.</li>
+        <li>Pick <b>Enet</b>: <i>IP Addr</i>, <i>Subnet</i>, <i>Gateway</i> and <i>MAC</i> are shown. Escape out with <b>Esc</b>.</li>
+      </ol>
+      <p class="small">This menu only shows information – nothing is changed.</p>
+    </details>
+    <details>
+      <summary>Messages on the ZM510</summary>
+      <table class="tbl gtbl">
+        <tr><td><b>BSQ Error</b></td><td>No communication with the weighing base / load cell. Check the cable from the scale platform to the indicator.</td></tr>
+        <tr><td><b>BSQ XCAL</b></td><td>The load cell connected is not the one that was calibrated. Call the scale company.</td></tr>
+        <tr><td><b>Timeout / Print Error / Print Aborted / Print Failed</b></td><td>Something interfered with printing (sending). Check the connections and retry.</td></tr>
+        <tr><td><b>Failed to Copy File</b></td><td>USB stick problem – check the USB stick.</td></tr>
+        <tr><td><b>Can't Close database</b></td><td>Software error – switch the indicator off and on.</td></tr>
+        <tr><td><b>cLEArEd</b></td><td>TARE held for 3 seconds – the tare was cleared.</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>Keys and remote inputs</summary>
+      <table class="tbl gtbl">
+        <tr><td><b>ZERO</b></td><td>Zeros the display. Only with the scale empty.</td></tr>
+        <tr><td><b>TARE</b></td><td>Takes off the container weight (net). Hold 3 s to clear the tare.</td></tr>
+        <tr><td><b>SELECT</b></td><td>Switches between gross, net, tare and the totals.</td></tr>
+        <tr><td><b>PRINT</b></td><td>Adds the weight to the total and sends a ticket (Chan / Trans / Gross / Tare / Net).</td></tr>
+        <tr><td><b>START / STOP</b></td><td>Start and stop the process set up in the indicator.</td></tr>
+        <tr><td><b>Input 1 / 2 / 3</b></td><td>Remote ZERO / TARE / PRINT.</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>Scale not reading right</summary>
+      <ul>
+        <li>Empty scale not showing 0.00: dirt or oil under the roller section, the drip tray or a hose touching the platform, or something leaning on it. Clear it, then press <b>ZERO</b>.</li>
+        <li>Weight never steady: conveyor or forklift vibration, the lance or hose pulling on the container, wind from a door or fan.</li>
+        <li>Fills keep ending over: the valve closes too late (in-flight / dribble setting). Under: closes too early. The fill weight and in-flight are set on the ZM510 by whoever set it up.</li>
+        <li>Filling slow: check the pump, the strainer / filter, the air supply to the lance valve and that the valve opens fully.</li>
+      </ul>
+    </details>
+    <p class="small">The ZM510 is sealed and calibrated by the scale service company. This app only reads the weight – it never changes zero, tare, setpoints or calibration.</p>
+  </section>
+</main>
+
+<!-- ============ FILL NOTE ============ -->
+<div class="modal" id="noteBox" hidden>
+  <div class="sheet">
+    <h2 id="noteTitle">Fill</h2>
+    <p class="small" id="noteInfo"></p>
+    <label>Note <input id="noteIn" maxlength="120" placeholder="e.g. topped up by hand, leaking bung" autocomplete="off"></label>
+    <div class="btnrow">
+      <button class="btn" id="noteCancel">Cancel</button>
+      <button class="btn primary" id="noteSave">Save note</button>
+    </div>
+    <details id="voidBox">
+      <summary id="voidSum">Cross out this fill</summary>
+      <p class="small" id="voidHelp">For a test fill or one recorded by mistake. It stays in the list, crossed out, and is not counted. Needs the admin password.</p>
+      <input id="voidPw" type="password" placeholder="Admin password" autocomplete="current-password">
+      <button class="btn wide" id="voidBtn">Cross out</button>
+    </details>
+    <p class="small" id="noteMsg"></p>
+  </div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div class="modal" id="settings" hidden>
+  <div class="sheet">
+    <h2>Settings <span class="lockstate" id="lockState"></span></h2>
+
+    <div id="gate" class="lockbox" hidden>
+      <div id="gLogin">
+        <h3 class="sub">🔒 Admin password</h3>
+        <p class="small">Settings are protected. Enter the admin password.</p>
+        <input id="gPw" type="password" placeholder="Admin password" autocomplete="current-password">
+        <button id="gUnlock" class="btn primary wide">Unlock</button>
+      </div>
+      <div id="gCreate">
+        <h3 class="sub">🔒 Create an admin password</h3>
+        <p class="small">It protects the settings on the PC and on every phone. You'll need it each time you open Settings. Minimum 4 characters.</p>
+        <input id="gNew1" type="password" placeholder="New admin password" autocomplete="new-password">
+        <input id="gNew2" type="password" placeholder="Type it again" autocomplete="new-password" style="margin-top:8px">
+        <button id="gCreateBtn" class="btn primary wide">Create password</button>
+      </div>
+      <div id="gNone">
+        <h3 class="sub">🔒 Settings are locked</h3>
+        <p class="small">No admin password has been made yet. Create it on the PC first: open ⚙ Settings on the Filling Station screen on the PC.</p>
+      </div>
+      <p class="small" id="gMsg"></p>
+      <button id="gAddr" class="link">Can't connect? Change the PC address</button>
+    </div>
+
+    <p class="small" id="lockNote"></p>
+    <div id="localBox">
+      <label>PC program address
+        <input id="inUrl" placeholder="192.168.1.20:8093" inputmode="url" autocomplete="off">
+      </label>
+      <p class="small">Shown in the Filling Station window on the PC, e.g. <code>192.168.1.20:8093</code>.</p>
+      <label class="row" id="demoRow"><input type="checkbox" id="inDemo"> Demo mode (made-up data, no hardware needed)</label>
+      <div class="btnrow">
+        <button id="btnTest" class="btn">Test connection</button>
+        <button id="btnSave" class="btn primary">Save</button>
+      </div>
+      <p class="small" id="testResult"></p>
+      <hr>
+    </div>
+
+    <div id="connBox" hidden>
+      <h3 class="sub">ZM510 connection</h3>
+      <p class="small" id="connRunning"></p>
+      <div class="ipbox">
+        <div class="grid2 ipgrid">
+          <label>Scale IP address
+            <input id="cfHost" class="ipin" placeholder="e.g. 192.168.1.70" inputmode="decimal" autocomplete="off">
+          </label>
+          <label>Port
+            <input id="cfPort" class="ipin" placeholder="10001" inputmode="numeric" autocomplete="off">
+          </label>
+        </div>
+        <p class="small">The IP address is under About → Enet on the ZM510 (see Fault finding → quick guide). The port is the one the scale company set for the Ethernet output.</p>
+        <div class="btnrow">
+          <button id="cfTest" class="btn">Test</button>
+          <button id="cfSaveIp" class="btn primary">Save &amp; connect</button>
+        </div>
+        <p class="small" id="cfTestResult"></p>
+        <pre class="raw small-raw" id="cfTestLines" hidden></pre>
+      </div>
+      <details id="cfMore">
+        <summary>More connection settings</summary>
+        <label>Connection
+          <select id="cfType">
+            <option value="tcp">Ethernet (network)</option>
+            <option value="serial">RS232 serial (COM port)</option>
+            <option value="demo">Demo (no hardware)</option>
+          </select>
+        </label>
+        <div class="cf-serial grid2">
+          <label>COM port <select id="cfCom"></select></label>
+          <label>Baud <select id="cfBaud"><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label>
+          <label>Parity <select id="cfParity"><option>None</option><option>Even</option><option>Odd</option></select></label>
+          <label>Data / stop bits <select id="cfBits"><option value="8,1">8 / 1</option><option value="7,1">7 / 1</option><option value="8,2">8 / 2</option><option value="7,2">7 / 2</option></select></label>
+        </div>
+        <label>Reading the weight
+          <select id="cfMode">
+            <option value="auto">Automatic – listen, and ask (SMA) if nothing comes</option>
+            <option value="listen">Listen only (indicator sends continuously)</option>
+            <option value="ask">Always ask (SMA weight request)</option>
+          </select>
+        </label>
+        <label>Station name <input id="cfName" maxlength="24" placeholder="Filling Station"></label>
+      </details>
+
+      <h3 class="sub" style="margin-top:14px">Fill weights <span class="small">(net, as set on the ZM510)</span></h3>
+      <div class="grid2">
+        <label>20 L pail (kg) <input id="cfT20" inputmode="decimal"></label>
+        <label>± OK within (kg) <input id="cfTol20" inputmode="decimal"></label>
+        <label>210 L drum (kg) <input id="cfT210" inputmode="decimal"></label>
+        <label>± OK within (kg) <input id="cfTol210" inputmode="decimal"></label>
+        <label>Oil density (kg/L) <input id="cfDens" inputmode="decimal"></label>
+      </div>
+      <p class="small" id="cfLitres"></p>
+
+      <h3 class="sub" style="margin-top:14px">Recognising a fill</h3>
+      <label>Record fills from
+        <select id="cfSource">
+          <option value="weight">The weight (automatic)</option>
+          <option value="print">The PRINT ticket the indicator sends</option>
+        </select>
+      </label>
+      <div class="grid2">
+        <label>Empty scale below (kg) <input id="cfZero" inputmode="decimal"></label>
+        <label>Steady within (kg) <input id="cfBand" inputmode="decimal"></label>
+        <label>Steady for (seconds) <input id="cfSecs" inputmode="decimal"></label>
+        <label>A fill is at least (% of fill weight) <input id="cfPct" inputmode="decimal"></label>
+      </div>
+      <p class="small">A fill is counted when the weight rises by at least that % of the smallest fill weight and is then steady. Smaller steady changes are a container being put on, taken off or tared. If the indicator is set to send a ticket when PRINT is pressed, you can record fills from that instead.</p>
+      <button id="cfSave" class="btn primary wide">Save settings</button>
+      <p class="small" id="cfResult"></p>
+
+      <div id="cfAdmin">
+        <h3 class="sub" style="margin-top:12px">Change admin password</h3>
+        <input id="cfNewPw" type="password" placeholder="New password (min 4)" autocomplete="new-password">
+        <input id="cfNewPw2" type="password" placeholder="Type it again" autocomplete="new-password" style="margin-top:8px">
+        <button id="cfSetPw" class="btn wide">Change password</button>
+        <p class="small" id="cfAdminResult"></p>
+      </div>
+      <hr>
+    </div>
+
+    <div id="aboutBox">
+      <div class="about">
+        <div>Version <b id="ver"></b></div>
+        <button id="btnUpdate" class="btn">Update</button>
+      </div>
+      <p class="small" id="updResult"></p>
+      <p class="small">Read only. This app never changes zero, tare, setpoints or calibration on the ZM510.</p>
+    </div>
+    <button id="btnClose" class="btn wide">Close</button>
+  </div>
+</div>
+
+<script src="version.js"></script>
+<script src="pdf.js"></script>
+<script src="filllogic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

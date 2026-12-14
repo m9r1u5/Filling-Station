@@ -1,0 +1,15 @@
+{
+  "name": "Filling Station",
+  "short_name": "Filling",
+  "description": "20 L pail and 210 L drum filling on the ZM510 scale",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1215",
+  "theme_color": "#1b1f24",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

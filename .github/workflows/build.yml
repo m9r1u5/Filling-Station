@@ -40,8 +40,13 @@ jobs:
 
       - name: App icon
         working-directory: app
-        continue-on-error: true
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#1b1f24' --splashBackgroundColor '#0f1215'
+        run: |
+          npx @capacitor/assets generate --android --iconBackgroundColor '#1b1f24' --splashBackgroundColor '#0f1215'
+          # Android 8+ uses the adaptive icon: make sure its background is our dark colour, not Capacitor's white
+          f=android/app/src/main/res/values/ic_launcher_background.xml
+          if [ -f "$f" ]; then sed -i 's/#[0-9A-Fa-f]\{6\}/#1B1F24/' "$f"; fi
+          ls android/app/src/main/res/mipmap-anydpi-v26/ && cat android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          ls -la android/app/src/main/res/mipmap-xxxhdpi/
 
       - name: Version, cleartext (LAN http) and fixed signing key
         working-directory: app

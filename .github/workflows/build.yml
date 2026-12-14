@@ -41,6 +41,8 @@ jobs:
       - name: App icon
         working-directory: app
         run: |
+          # remove Capacitor's default "X" launcher drawable so only our icon can be used
+          rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml android/app/src/main/res/drawable/ic_launcher_background.xml
           npx @capacitor/assets generate --android --iconBackgroundColor '#1b1f24' --splashBackgroundColor '#0f1215'
           # Android 8+ uses the adaptive icon: make sure its background is our dark colour, not Capacitor's white
           f=android/app/src/main/res/values/ic_launcher_background.xml
